@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё приложение погоды</title>
+    <style>
+        /* Это стили CSS, чтобы было красиво */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #f0e68c); /* Небо от голубого к песочному */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+        .weather-card {
+            background-color: rgba(255, 255, 255, 0.8); /* Полупрозрачный белый */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        input {
+            padding: 12px;
+            width: 70%;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border 0.3s;
+            text-align: center;
+        }
+        input:focus {
+            border-color: #4CAF50;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            min-height: 50px;
+            text-align: left;
+            white-space: pre-wrap; /* Сохраняет переносы строк */
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+        .info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-card">
+        <h1>🌤 Прогноз погоды</h1>
+        <p>Введи название города на английском</p>
+        <input type="text" id="cityInput" placeholder="Например: Moscow" value="Moscow">
+        <br>
+        <button onclick="getWeather()">Узнать погоду</button>
+
+        <div id="result">
+            👆 Нажми на кнопку, чтобы увидеть погоду в Москве
+        </div>
+        <div class="info">
+            Данные предоставлены сервисом wttr.in
+        </div>
+    </div>
+
+    <script>
+        // Это код JavaScript, который работает с кнопкой и интернетом
+        function getWeather() {
+            // Берем город, который ввел пользователь
+            let city = document.getElementById('cityInput').value;
+
+            // Если поле пустое, показываем ошибку
+            if (city.trim() === '') {
+                document.getElementById('result').innerText = 'Пожалуйста, введи название города.';
+                return;Moscow
+            }
+
+            // Показываем, что идет загрузка
+            document.getElementById('result').innerText = 'Загружаем погоду для города ' + city + '...';
+
+            // Создаем запрос к серверу погоды
+            // Формат wttr.in/?0T убирает цветные символы и дает краткий прогноз
+            fetch(https://wttr.in/${city}?0T&lang=ru)
+                .then(response => {
+                    // Если город не найден (ошибка 404)
+                    if (!response.ok) {
+                        throw new Error('Город не найден');
+}
+                    return response.text(); // Получаем ответ как текст
+                })
+                .then(data => {
+                    // Показываем результат в нашем блоке
+                    document.getElementById('result').innerText = data;
+                })
+                .catch(error => {
+                    // Если произошла ошибка
+                    document.getElementById('result').innerText = 'Ошибка: Город не найден или проблема с интернетом. Попробуй другой город.';
+                    console.error(error);
+                });
+        }
+
+        // Делаем так, чтобы можно было нажать Enter в поле ввода (для удобства)
+        document.getElementById('cityInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                getWeather();
+            }
+        });
+
+        // Сразу показываем погоду для Москвы при загрузке страницы
+        window.onload = function() {
+            getWeather();
+        };
+    </script>
+</body>
+</html>
